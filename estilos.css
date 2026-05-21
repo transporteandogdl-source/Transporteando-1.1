@@ -1,0 +1,637 @@
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* BODY */
+
+body{
+font-family:Cambria, serif;
+color:#1a1a1a;
+background:#f8f9fb;
+scroll-behavior:smooth;
+}
+
+
+/* ========================= */
+/* PANTALLA DE CARGA */
+/* ========================= */
+
+#loader{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#1a4f8b;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+color:white;
+z-index:9999;
+}
+
+.spinner{
+
+width:65px;
+height:65px;
+
+border:6px solid rgba(255,255,255,0.3);
+border-top:6px solid white;
+
+border-radius:50%;
+
+animation:girar 1s linear infinite;
+
+margin-bottom:20px;
+
+}
+
+@keyframes girar{
+
+0%{
+transform:rotate(0deg);
+}
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+header{
+background:#1a4f8b;
+color:white;
+padding:25px 0;
+box-shadow:0 2px 10px rgba(0,0,0,0.2);
+position:relative;
+z-index:1000;
+}
+
+header h1{
+font-size:42px;
+text-align:center;
+margin-bottom:10px;
+letter-spacing:2px;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:center;
+}
+
+.menu{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.menu li{
+position:relative;
+}
+
+.menu a{
+
+text-decoration:none;
+color:white;
+
+padding:14px 30px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:18px;
+
+background:#2978b5;
+
+border-radius:8px;
+
+transition:all .25s ease;
+
+}
+
+.menu a:hover{
+
+background:#145a8a;
+
+transform:translateY(-3px) scale(1.05);
+
+box-shadow:0 8px 20px rgba(0,0,0,0.25);
+
+}
+
+/* FLECHA */
+
+.flecha{
+margin-left:8px;
+transition:transform .3s;
+}
+
+.submenu:hover .flecha{
+transform:rotate(180deg);
+}
+
+
+/* ========================= */
+/* DROPDOWN */
+/* ========================= */
+
+.submenu .dropdown{
+
+position:absolute;
+
+top:100%;
+left:50%;
+
+transform:translateX(-50%) translateY(10px);
+
+margin-top:20px;
+
+background:rgba(42,109,177,0.95);
+
+backdrop-filter:blur(10px);
+
+border-radius:14px;
+
+width:260px;
+
+padding:20px;
+
+display:flex;              
+flex-direction:column;     
+
+gap:12px;
+
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+
+transition:all .35s ease;
+
+z-index:2000;
+
+}
+
+.submenu:hover .dropdown,
+.submenu.hover .dropdown{
+
+opacity:1;
+visibility:visible;
+pointer-events:auto;
+
+transform:translateX(-50%) translateY(0);
+
+}
+
+/* BOTONES DROPDOWN */
+
+.dropdown li{
+
+list-style:none;
+
+background:white;
+
+border-radius:10px;
+
+overflow:hidden;
+
+transition:all .25s ease;
+
+}
+
+.dropdown li:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 8px 18px rgba(0,0,0,0.2);
+
+}
+
+.dropdown a{
+
+display:block;
+
+padding:15px;
+
+color:#FFFFF;
+
+font-weight:bold;
+
+text-decoration:none;
+
+}
+
+
+/* ========================= */
+/* BANNER */
+/* ========================= */
+
+
+.banner {
+position: relative;
+height: 350px;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+text-align: center;
+}
+
+/* VIDEO */
+.video-fondo {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+z-index: 0;
+}
+
+/* OSCURECER VIDEO */
+.banner::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.4);
+z-index: 1;
+}
+
+/* TEXTO */
+.banner-text {
+position: relative;
+z-index: 2;
+text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+@keyframes bannerEntrada{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+/* ========================= */
+/* CONTENIDO */
+/* ========================= */
+
+main{
+padding:40px 20px;
+}
+
+
+/* ========================= */
+/* SECCIONES */
+/* ========================= */
+
+.seccion{
+
+display:none;
+
+opacity:0;
+
+transform:translateY(30px) scale(.98);
+
+transition:opacity .45s ease, transform .45s ease;
+
+}
+
+.seccion.activa{
+
+display:block;
+
+opacity:1;
+
+transform:translateY(0) scale(1);
+
+}
+
+.seccion.saliendo{
+
+opacity:0;
+
+transform:translateY(-20px) scale(.98);
+
+}
+
+
+/* ========================= */
+/* TARJETAS */
+/* ========================= */
+
+.info{
+
+background:white;
+
+padding:40px;
+
+border-radius:16px;
+
+box-shadow:0 15px 35px rgba(0,0,0,0.1);
+
+max-width:900px;
+
+margin:auto;
+
+transition:all .3s ease;
+
+}
+
+.info:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 20px 45px rgba(0,0,0,0.15);
+
+}
+
+.info h2{
+
+color:#1a4f8b;
+
+margin-bottom:15px;
+
+}
+
+
+/* ========================= */
+/* MAPA */
+/* ========================= */
+
+.mapa-grande iframe{
+
+width:100%;
+
+height:800px;
+
+border:none;
+
+border-radius:12px;
+
+}
+
+
+/* ========================= */
+/* CONTACTO */
+/* ========================= */
+
+.contacto-contenedor{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:30px;
+
+margin-top:20px;
+
+}
+
+.contacto-datos{
+
+flex:1;
+
+font-size:18px;
+
+}
+
+.contacto-imagen{
+
+flex:1;
+
+display:flex;
+
+justify-content:flex-end;
+
+}
+
+.imagen-contacto{
+
+max-width:100%;
+
+border-radius:8px;
+
+}
+
+
+/* ========================= */
+/* FORMULARIO SUGERENCIAS */
+/* ========================= */
+
+.formulario-sugerencias{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+margin-top:20px;
+
+}
+
+.formulario-sugerencias input,
+.formulario-sugerencias textarea{
+
+padding:12px;
+
+border-radius:8px;
+
+border:1px solid #ccc;
+
+font-size:16px;
+
+font-family:Cambria, serif;
+
+}
+
+.formulario-sugerencias textarea{
+
+min-height:130px;
+
+resize:none;
+
+}
+
+.formulario-sugerencias button{
+
+background:#2978b5;
+
+color:white;
+
+border:none;
+
+padding:12px;
+
+border-radius:8px;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.formulario-sugerencias button:hover{
+
+background:#145a8a;
+
+transform:scale(1.05);
+
+}
+
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer{
+
+text-align:center;
+
+padding:15px;
+
+background:#1a4f8b;
+
+color:white;
+
+margin-top:20px;
+
+}
+
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media (max-width:900px){
+
+.menu{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.submenu .dropdown{
+
+width:90vw;
+
+}
+
+.contacto-contenedor{
+
+flex-direction:column;
+
+}
+
+.contacto-imagen{
+
+justify-content:center;
+
+}
+
+}
+
+/* ========================= */
+/* ANIMACIONES de texto */
+/* ========================= */
+
+/* CONTENEDOR (tarjetas) */
+.animar-seccion {
+opacity: 0;
+transform: translateY(30px);
+animation: slideUp 0.6s ease forwards;
+}
+
+@keyframes slideUp {
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* PÁRRAFOS */
+.fade-in {
+opacity: 0;
+animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+to {
+opacity: 1;
+}
+}
+
+/* LISTAS (stagger) */
+.stagger li {
+opacity: 0;
+transform: translateY(20px);
+animation: fadeUp 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* TYPEWRITER SOLO PARA TÍTULOS */
+.typewriter {
+overflow: hidden;
+white-space: nowrap;
+width: 0;
+border-right: none; /
+}
+
+.typewriter.escribiendo {
+animation: typing 1.5s steps(30, end) forwards, blink 0.7s infinite;
+border-right: 3px solid #1a4f8b; 
+}
+
+@keyframes typing {
+to { width: 100%; }
+}
+
+@keyframes blink {
+50% { border-color: transparent; }
+}
+
+.typewriter.fin {
+border-right: none !important;
+animation: none !important;
+width: auto;
+}
